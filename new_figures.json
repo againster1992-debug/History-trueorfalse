@@ -1,0 +1,9 @@
+[
+  { "id": "donnelly", "name": "伊格内修斯·唐纳利", "nameEn": "Ignatius Donnelly", "role": "亚特兰蒂斯叙事开创者", "bio": "美国政治家、作家，1882 年出版《亚特兰蒂斯：上古世界》，系统论证亚特兰蒂斯为真实存在的史前文明，并影响后世失落文明与伪考古叙事。", "region": "美国", "relatedBookIds": ["donnelly-atlantis"], "relatedFigureIds": ["hancock"] },
+  { "id": "menzies", "name": "加文·孟席斯", "nameEn": "Gavin Menzies", "role": "“郑和发现美洲”说作者", "bio": "英国退役潜艇军官，2002 年出版《1421：中国发现世界》，主张郑和船队早于哥伦布抵达美洲并环游世界。该说被主流史学界视为缺乏证据的流行历史猜想。", "region": "英国", "relatedBookIds": ["menzies-1421"], "relatedFigureIds": [] },
+  { "id": "diop", "name": "谢赫·安塔·迪奥普", "nameEn": "Cheikh Anta Diop", "role": "“黑人埃及论”代表", "bio": "塞内加尔历史学家、物理学家，主张古埃及为黑人文明，并以“非洲中心论”视角重写古代史。其工作推动了对非洲文明贡献的再认识，但“纯黑人埃及”说被埃及学界批评为过度简化。", "region": "塞内加尔", "relatedBookIds": ["diop-african-origin"], "relatedFigureIds": ["bernal"] },
+  { "id": "himmler", "name": "海因里希·希姆莱", "nameEn": "Heinrich Himmler", "role": "纳粹雅利安伪史推动者", "bio": "纳粹德国党卫队首领，主导“祖先遗产学会”并资助赴西藏、北欧等地的“考古”探险，试图为“雅利安超级文明”与种族主义意识形态寻找历史依据。", "region": "德国", "relatedBookIds": [], "relatedFigureIds": [] },
+  { "id": "flat-earth-community", "name": "现代地平说社群", "nameEn": "Modern Flat Earth Community", "role": "互联网阴谋论群体", "bio": "以 YouTube、社交媒体为主要阵地的现代地平说信仰者群体，主张地球为平面并否认航天机构，是互联网时代“选择性证据+不可证伪阴谋”的典型。", "region": "全球", "relatedBookIds": [], "relatedFigureIds": [] },
+  { "id": "gujiegang", "name": "顾颉刚", "nameEn": "Gu Jiegang", "role": "“疑古派”史学家", "bio": "中国现代史学家，“古史辨”运动代表人物。主张对先秦古史进行批判性审查，认为夏禹等人物可能是神话历史化结果。其立场属于学术怀疑主义，与网络伪史论有本质区别。", "region": "中国", "relatedBookIds": ["gujiegang-ancient-history"], "relatedFigureIds": ["hushi"] },
+  { "id": "hushi", "name": "胡适", "nameEn": "Hu Shi", "role": "“疑古派”思想先驱", "bio": "中国现代思想家、史学家，倡导“大胆假设，小心求证”，对古史传说持审慎态度，影响顾颉刚等疑古派学者。其怀疑立场基于史料批判方法，而非伪史论。", "region": "中国", "relatedBookIds": [], "relatedFigureIds": ["gujiegang"] }
+]

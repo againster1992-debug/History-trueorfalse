@@ -1,0 +1,355 @@
+[
+  {
+    "id": "western-pseudo",
+    "name": "西方伪史",
+    "level": 1,
+    "children": [
+      {
+        "id": "greek-not-exist",
+        "name": "古希腊不存在",
+        "level": 2,
+        "children": [
+          { "id": "aristotle-not-exist", "name": "亚里士多德不存在", "claimId": "aristotle-not-exist", "level": 3 },
+          { "id": "socrates-fabricated", "name": "苏格拉底虚构", "claimId": "socrates-fabricated", "level": 3 },
+          { "id": "plato-fabricated", "name": "柏拉图虚构", "claimId": "plato-fabricated", "level": 3 },
+          { "id": "greek-statues-white", "name": "希腊雕像本为白色", "claimId": "greek-statues-white", "level": 3 },
+          { "id": "homer-fake", "name": "荷马史诗伪造", "claimId": "homer-fake", "level": 3 },
+          { "id": "acropolis-young", "name": "雅典卫城无三千年", "claimId": "acropolis-young", "level": 3 },
+          { "id": "parthenon-forgery", "name": "巴特农神庙伪造", "claimId": "parthenon-forgery", "level": 3 }
+        ]
+      },
+      {
+        "id": "roman-not-exist",
+        "name": "古罗马不存在",
+        "level": 2,
+        "children": [
+          { "id": "no-roman-empire", "name": "罗马帝国虚构", "claimId": "no-roman-empire", "level": 3 },
+          { "id": "byzantium-fake", "name": "拜占庭帝国不存在", "claimId": "byzantium-fake", "level": 3 },
+          { "id": "roman-law-fake", "name": "罗马法伪造", "claimId": "roman-law-fake", "level": 3 },
+          { "id": "latin-invented", "name": "拉丁语近代发明", "claimId": "latin-invented", "level": 3 },
+          { "id": "olympics-fake", "name": "古代奥运会伪造", "claimId": "olympics-fake", "level": 3 }
+        ]
+      },
+      {
+        "id": "egypt-forged",
+        "name": "古埃及伪造",
+        "level": 2,
+        "children": [
+          { "id": "pyramid-concrete", "name": "金字塔混凝土浇筑", "claimId": "pyramid-concrete", "level": 3 },
+          { "id": "sphinx-forgery", "name": "狮身人面像近代雕刻", "claimId": "sphinx-forgery", "level": 3 },
+          { "id": "rosetta-fake", "name": "罗塞塔石碑伪造", "claimId": "rosetta-fake", "level": 3 },
+          { "id": "hieroglyphs-fake", "name": "象形文字拿破仑伪造", "claimId": "hieroglyphs-fake", "level": 3 },
+          { "id": "napoleon-egypt", "name": "拿破仑伪造古埃及", "claimId": "napoleon-egypt", "level": 3 },
+          { "id": "deadsea-fake", "name": "死海古卷伪造", "claimId": "deadsea-fake", "level": 3 },
+          { "id": "papyrus", "name": "莎草纸不可能保存", "claimId": "papyrus", "level": 3 },
+          { "id": "shanghai-museum-fake", "name": "上博埃及展文物一眼假", "claimId": "shanghai-museum-fake", "level": 3 }
+        ]
+      },
+      {
+        "id": "mesopotamia-forged",
+        "name": "两河与米诺斯伪造",
+        "level": 2,
+        "children": [
+          { "id": "sumer-fake", "name": "苏美尔文明伪造", "claimId": "sumer-fake", "level": 3 },
+          { "id": "cyrus-cylinder-fake", "name": "居鲁士圆筒伪造", "claimId": "cyrus-cylinder-fake", "level": 3 },
+          { "id": "minoan-fake", "name": "米诺斯文明伪造", "claimId": "minoan-fake", "level": 3 },
+          { "id": "troy-fake", "name": "特洛伊战争现代编造", "claimId": "troy-fake", "level": 3 }
+        ]
+      },
+      {
+        "id": "new-chronology",
+        "name": "新编年史",
+        "level": 2,
+        "children": [
+          { "id": "new-chronology-leaf", "name": "福缅科新年代学", "claimId": "new-chronology", "level": 3 }
+        ]
+      },
+      {
+        "id": "western-figures-fake",
+        "name": "西方人物与作品伪造",
+        "level": 2,
+        "children": [
+          { "id": "shakespeare-not-exist", "name": "莎士比亚虚构", "claimId": "shakespeare-not-exist", "level": 3 },
+          { "id": "marx-fabricated", "name": "马克思虚构", "claimId": "marx-fabricated", "level": 3 }
+        ]
+      },
+      {
+        "id": "western-from-china",
+        "name": "西方文化源自中国",
+        "level": 2,
+        "children": [
+          { "id": "renaissance-china", "name": "文艺复兴复制中国", "claimId": "renaissance-china", "level": 3 },
+          { "id": "enlightenment-china", "name": "启蒙运动源自中国", "claimId": "enlightenment-china", "level": 3 },
+          { "id": "philosophy-yijing", "name": "西方哲学来自易经", "claimId": "philosophy-yijing", "level": 3 },
+          { "id": "music-china", "name": "西方音乐源自中国", "claimId": "music-china", "level": 3 },
+          { "id": "medicine-china", "name": "西方医学源自中医", "claimId": "medicine-china", "level": 3 },
+          { "id": "industrial-china", "name": "工业革命源于中国", "claimId": "industrial-china", "level": 3 },
+          { "id": "yongle-dadian-science", "name": "工业革命科学源自永乐大典", "claimId": "yongle-dadian-science", "level": 3 },
+          { "id": "english-from-china", "name": "英语起源于中国", "claimId": "english-from-china", "level": 3 },
+          { "id": "roman-numerals-china", "name": "罗马数字抄袭中国", "claimId": "roman-numerals-china", "level": 3 },
+          { "id": "darwin-copy", "name": "达尔文抄袭本草纲目", "claimId": "darwin-copy", "level": 3 },
+          { "id": "black-death-china", "name": "黑死病被嫁祸中国", "claimId": "black-death-china", "level": 3 },
+          { "id": "aristotle-yongle", "name": "亚里士多德是永乐大典音译", "claimId": "aristotle-yongle", "level": 3 }
+        ]
+      },
+      {
+        "id": "other-western-fake",
+        "name": "其他西方遗址与民族虚构",
+        "level": 2,
+        "children": [
+          { "id": "vikings-fake", "name": "维京人虚构", "claimId": "vikings-fake", "level": 3 },
+          { "id": "crusades-fake", "name": "十字军东征编造", "claimId": "crusades-fake", "level": 3 },
+          { "id": "library-alexandria-fake", "name": "亚历山大图书馆虚构", "claimId": "library-alexandria-fake", "level": 3 },
+          { "id": "pompeii-too-preserved", "name": "庞贝古城保存过好", "claimId": "pompeii-too-preserved", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chinese-ancient-controversy",
+    "name": "中国古史争议",
+    "level": 1,
+    "children": [
+      {
+        "id": "xia-not-exist",
+        "name": "夏朝不存在",
+        "level": 2,
+        "children": [
+          { "id": "xia-dynasty-skeptic", "name": "夏朝不存在论", "claimId": "xia-dynasty-skeptic", "level": 3 }
+        ]
+      },
+      {
+        "id": "human-origin-china",
+        "name": "人类起源于中国",
+        "level": 2,
+        "children": [
+          { "id": "human-origin-china-leaf", "name": "人类起源于湖南", "claimId": "human-origin-china", "level": 3 }
+        ]
+      },
+      {
+        "id": "zhenghe-america",
+        "name": "郑和发现美洲",
+        "level": 2,
+        "children": [
+          { "id": "zhenghe-america-leaf", "name": "郑和船队最早发现美洲", "claimId": "zhenghe-america", "level": 3 }
+        ]
+      },
+      {
+        "id": "ming-world-rumors",
+        "name": "明朝统治世界谣言",
+        "level": 2,
+        "children": [
+          { "id": "ming-europe", "name": "明朝统治欧洲", "claimId": "ming-europe", "level": 3 },
+          { "id": "ming-world", "name": "明朝疆域征服世界", "claimId": "ming-world", "level": 3 }
+        ]
+      },
+      {
+        "id": "other-china-ancient-rumors",
+        "name": "其他中国古史谣言",
+        "level": 2,
+        "children": [
+          { "id": "great-wall-fake", "name": "长城历史不长于 1697 年", "claimId": "great-wall-fake", "level": 3 },
+          { "id": "tumubao-germany", "name": "土木堡之变发生在德国", "claimId": "tumubao-germany", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nationalist-history",
+    "name": "民族主义历史",
+    "level": 1,
+    "children": [
+      {
+        "id": "black-egypt",
+        "name": "黑人埃及论",
+        "level": 2,
+        "children": [
+          { "id": "black-egypt-leaf", "name": "古埃及是纯黑人文明", "claimId": "black-egypt", "level": 3 }
+        ]
+      },
+      {
+        "id": "nazi-aryan",
+        "name": "纳粹雅利安超文明论",
+        "level": 2,
+        "children": [
+          { "id": "nazi-aryan-superciv-leaf", "name": "雅利安超级文明", "claimId": "nazi-aryan-superciv", "level": 3 }
+        ]
+      },
+      {
+        "id": "korea-ruled-china",
+        "name": "韩国古代统治中国北方",
+        "level": 2,
+        "children": [
+          { "id": "korea-ruled-china-leaf", "name": "高句丽覆盖中国东北", "claimId": "korea-ruled-china", "level": 3 }
+        ]
+      },
+      {
+        "id": "japanese-israelites",
+        "name": "日本人是以色列十支派后裔",
+        "level": 2,
+        "children": [
+          { "id": "japanese-israelites-leaf", "name": "日本皇室源自以色列", "claimId": "japanese-israelites", "level": 3 }
+        ]
+      },
+      {
+        "id": "civilization-from-china",
+        "name": "美洲文明来自中国",
+        "level": 2,
+        "children": [
+          { "id": "maya-china", "name": "玛雅文明来自中国", "claimId": "maya-china", "level": 3 },
+          { "id": "inca-china", "name": "印加文明来自中国", "claimId": "inca-china", "level": 3 }
+        ]
+      },
+      {
+        "id": "other-nationalist",
+        "name": "其他民族主义叙事",
+        "level": 2,
+        "children": [
+          { "id": "mongol-russia", "name": "蒙古帝国即俄罗斯帝国", "claimId": "mongol-russia", "level": 3 },
+          { "id": "anglo-saxons-fake", "name": "盎格鲁-撒克逊人虚构", "claimId": "anglo-saxons-fake", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "religious-conspiracy",
+    "name": "宗教阴谋论",
+    "level": 1,
+    "children": [
+      {
+        "id": "zion-protocols",
+        "name": "犹太人控制世界",
+        "level": 2,
+        "children": [
+          { "id": "zion-protocols-leaf", "name": "锡安长老议定书", "claimId": "zion-protocols", "level": 3 }
+        ]
+      },
+      {
+        "id": "jesus-myth",
+        "name": "耶稣虚构论",
+        "level": 2,
+        "children": [
+          { "id": "jesus-12th-century", "name": "耶稣是 12 世纪人物/虚构", "claimId": "jesus-12th-century", "level": 3 }
+        ]
+      },
+      {
+        "id": "pyramid-biblical",
+        "name": "金字塔即圣经遗址",
+        "level": 2,
+        "children": [
+          { "id": "pyramid-noah-ark", "name": "金字塔是诺亚方舟", "claimId": "pyramid-noah-ark", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "war-denialism",
+    "name": "战争否认主义",
+    "level": 1,
+    "children": [
+      {
+        "id": "nanjing-massacre-denial",
+        "name": "南京大屠杀否认",
+        "level": 2,
+        "children": [
+          { "id": "nanjing-massacre-denial-leaf", "name": "南京大屠杀规模夸大/不存在", "claimId": "nanjing-massacre-denial", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ancient-superciv",
+    "name": "超古文明",
+    "level": 1,
+    "children": [
+      {
+        "id": "atlantis",
+        "name": "亚特兰蒂斯",
+        "level": 2,
+        "children": [
+          { "id": "atlantis-civilization-leaf", "name": "亚特兰蒂斯全球文明源头", "claimId": "atlantis-civilization", "level": 3 }
+        ]
+      },
+      {
+        "id": "younger-dryas",
+        "name": "大洪水史前高科技文明",
+        "level": 2,
+        "children": [
+          { "id": "younger-dryas-civilization-leaf", "name": "新仙女木事件毁灭史前文明", "claimId": "younger-dryas-civilization", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alien-history",
+    "name": "外星人历史",
+    "level": 1,
+    "children": [
+      {
+        "id": "aliens-pyramid",
+        "name": "外星人建金字塔",
+        "level": 2,
+        "children": [
+          { "id": "aliens-pyramid-leaf", "name": "外星人建造金字塔", "claimId": "aliens-pyramid", "level": 3 }
+        ]
+      },
+      {
+        "id": "moon-hoax",
+        "name": "登月造假",
+        "level": 2,
+        "children": [
+          { "id": "moon-landing-hoax", "name": "阿波罗登月造假", "claimId": "moon-landing-hoax", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "extreme-skepticism",
+    "name": "极端怀疑主义",
+    "level": 1,
+    "children": [
+      {
+        "id": "flat-earth",
+        "name": "平地球",
+        "level": 2,
+        "children": [
+          { "id": "flat-earth-leaf", "name": "地球是平的", "claimId": "flat-earth", "level": 3 }
+        ]
+      },
+      {
+        "id": "c14-denial",
+        "name": "碳十四测年骗局",
+        "level": 2,
+        "children": [
+          { "id": "c14-tool", "name": "碳 14 测年是西方骗局", "claimId": "c14-tool", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "internet-history-rumors",
+    "name": "网络历史谣言",
+    "level": 1,
+    "children": [
+      {
+        "id": "china-origin-rumors",
+        "name": "中国起源论谣言",
+        "level": 2,
+        "children": [
+          { "id": "renaissance-china-net", "name": "文艺复兴复制中国", "claimId": "renaissance-china", "level": 3 },
+          { "id": "enlightenment-china-net", "name": "启蒙运动源自中国", "claimId": "enlightenment-china", "level": 3 },
+          { "id": "philosophy-yijing-net", "name": "西方哲学来自易经", "claimId": "philosophy-yijing", "level": 3 },
+          { "id": "music-china-net", "name": "西方音乐源自中国", "claimId": "music-china", "level": 3 },
+          { "id": "medicine-china-net", "name": "西方医学源自中医", "claimId": "medicine-china", "level": 3 },
+          { "id": "industrial-china-net", "name": "工业革命源于中国", "claimId": "industrial-china", "level": 3 },
+          { "id": "yongle-dadian-science-net", "name": "工业革命科学源自永乐大典", "claimId": "yongle-dadian-science", "level": 3 },
+          { "id": "english-from-china-net", "name": "英语起源于中国", "claimId": "english-from-china", "level": 3 },
+          { "id": "roman-numerals-china-net", "name": "罗马数字抄袭中国", "claimId": "roman-numerals-china", "level": 3 },
+          { "id": "darwin-copy-net", "name": "达尔文抄袭本草纲目", "claimId": "darwin-copy", "level": 3 },
+          { "id": "black-death-china-net", "name": "黑死病被嫁祸中国", "claimId": "black-death-china", "level": 3 },
+          { "id": "aristotle-yongle-net", "name": "亚里士多德是永乐大典音译", "claimId": "aristotle-yongle", "level": 3 }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>历史辩辩辩 · 伪史论思维导图</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0f0f12;
+      color: #e8e4dc;
+      overflow: hidden;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(15, 15, 18, 0.92);
+      border-bottom: 1px solid rgba(184, 147, 92, 0.2);
+      backdrop-filter: blur(8px);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #d4af37;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      padding: 6px 12px;
+      border: 1px solid rgba(184, 147, 92, 0.4);
+      background: rgba(184, 147, 92, 0.1);
+      color: #d4af37;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: rgba(184, 147, 92, 0.25);
+    }
+    #searchBox {
+      padding: 6px 10px;
+      border: 1px solid rgba(184, 147, 92, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e8e4dc;
+      border-radius: 6px;
+      font-size: 13px;
+      width: 160px;
+    }
+    #searchBox::placeholder { color: #888; }
+    #canvas {
+      position: fixed;
+      top: 58px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      cursor: grab;
+    }
+    #canvas:active { cursor: grabbing; }
+    #svgRoot {
+      transform-origin: 0 0;
+    }
+    .link {
+      fill: none;
+      stroke: rgba(184, 147, 92, 0.35);
+      stroke-width: 1.5;
+      transition: stroke 0.2s;
+    }
+    .link.highlight { stroke: #d4af37; stroke-width: 2.5; }
+    .node {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .node-rect {
+      rx: 6;
+      ry: 6;
+      stroke-width: 1;
+      transition: all 0.2s;
+    }
+    .node:hover .node-rect {
+      filter: brightness(1.15);
+      stroke: #d4af37;
+    }
+    .node.collapsed .node-rect {
+      stroke-dasharray: 4 2;
+    }
+    .node-text {
+      fill: #f5f2eb;
+      font-size: 13px;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .node-count {
+      fill: #a89f91;
+      font-size: 11px;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .legend {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: rgba(15, 15, 18, 0.9);
+      border: 1px solid rgba(184, 147, 92, 0.2);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #b8a99a;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+    .tooltip {
+      position: fixed;
+      padding: 8px 12px;
+      background: rgba(25, 25, 28, 0.95);
+      border: 1px solid rgba(184, 147, 92, 0.3);
+      border-radius: 6px;
+      font-size: 12px;
+      color: #e8e4dc;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      max-width: 260px;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>伪史论分类思维导图</h1>
+    <div class="controls">
+      <input id="searchBox" type="text" placeholder="搜索节点..." />
+      <button class="btn" id="btnReset">重置视图</button>
+      <button class="btn" id="btnExpand">全部展开</button>
+      <button class="btn" id="btnCollapse">全部折叠</button>
+      <a class="btn" href="历史辩辩辩.html">返回卡片页</a>
+    </div>
+  </header>
+
+  <div id="canvas">
+    <svg id="svgRoot" xmlns="http://www.w3.org/2000/svg">
+      <g id="linksLayer"></g>
+      <g id="nodesLayer"></g>
+    </svg>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#8B4513"></span>一级分类</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#B8860B"></span>二级分类</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#5F9EA0"></span>具体说法（可点击）</div>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    const COLORS = {
+      1: { fill: '#8B4513', stroke: '#D2691E' },
+      2: { fill: '#B8860B', stroke: '#DAA520' },
+      3: { fill: '#2F4F4F', stroke: '#5F9EA0' }
+    };
+
+    const NODE_HEIGHT = 32;
+    const LEVEL_WIDTH = 240;
+    const NODE_MARGIN = 10;
+
+    // Embedded mindmap data (mirrors mindmap_data.json)
+    const mindData = [
+  {
+    "id": "western-pseudo",
+    "name": "西方伪史",
+    "level": 1,
+    "children": [
+      {
+        "id": "greek-not-exist",
+        "name": "古希腊不存在",
+        "level": 2,
+        "children": [
+          { "id": "aristotle-not-exist", "name": "亚里士多德不存在", "claimId": "aristotle-not-exist", "level": 3 },
+          { "id": "socrates-fabricated", "name": "苏格拉底虚构", "claimId": "socrates-fabricated", "level": 3 },
+          { "id": "plato-fabricated", "name": "柏拉图虚构", "claimId": "plato-fabricated", "level": 3 },
+          { "id": "greek-statues-white", "name": "希腊雕像本为白色", "claimId": "greek-statues-white", "level": 3 },
+          { "id": "homer-fake", "name": "荷马史诗伪造", "claimId": "homer-fake", "level": 3 },
+          { "id": "acropolis-young", "name": "雅典卫城无三千年", "claimId": "acropolis-young", "level": 3 },
+          { "id": "parthenon-forgery", "name": "巴特农神庙伪造", "claimId": "parthenon-forgery", "level": 3 }
+        ]
+      },
+      {
+        "id": "roman-not-exist",
+        "name": "古罗马不存在",
+        "level": 2,
+        "children": [
+          { "id": "no-roman-empire", "name": "罗马帝国虚构", "claimId": "no-roman-empire", "level": 3 },
+          { "id": "byzantium-fake", "name": "拜占庭帝国不存在", "claimId": "byzantium-fake", "level": 3 },
+          { "id": "roman-law-fake", "name": "罗马法伪造", "claimId": "roman-law-fake", "level": 3 },
+          { "id": "latin-invented", "name": "拉丁语近代发明", "claimId": "latin-invented", "level": 3 },
+          { "id": "olympics-fake", "name": "古代奥运会伪造", "claimId": "olympics-fake", "level": 3 }
+        ]
+      },
+      {
+        "id": "egypt-forged",
+        "name": "古埃及伪造",
+        "level": 2,
+        "children": [
+          { "id": "pyramid-concrete", "name": "金字塔混凝土浇筑", "claimId": "pyramid-concrete", "level": 3 },
+          { "id": "sphinx-forgery", "name": "狮身人面像近代雕刻", "claimId": "sphinx-forgery", "level": 3 },
+          { "id": "rosetta-fake", "name": "罗塞塔石碑伪造", "claimId": "rosetta-fake", "level": 3 },
+          { "id": "hieroglyphs-fake", "name": "象形文字拿破仑伪造", "claimId": "hieroglyphs-fake", "level": 3 },
+          { "id": "napoleon-egypt", "name": "拿破仑伪造古埃及", "claimId": "napoleon-egypt", "level": 3 },
+          { "id": "deadsea-fake", "name": "死海古卷伪造", "claimId": "deadsea-fake", "level": 3 },
+          { "id": "papyrus", "name": "莎草纸不可能保存", "claimId": "papyrus", "level": 3 },
+          { "id": "shanghai-museum-fake", "name": "上博埃及展文物一眼假", "claimId": "shanghai-museum-fake", "level": 3 }
+        ]
+      },
+      {
+        "id": "mesopotamia-forged",
+        "name": "两河与米诺斯伪造",
+        "level": 2,
+        "children": [
+          { "id": "sumer-fake", "name": "苏美尔文明伪造", "claimId": "sumer-fake", "level": 3 },
+          { "id": "cyrus-cylinder-fake", "name": "居鲁士圆筒伪造", "claimId": "cyrus-cylinder-fake", "level": 3 },
+          { "id": "minoan-fake", "name": "米诺斯文明伪造", "claimId": "minoan-fake", "level": 3 },
+          { "id": "troy-fake", "name": "特洛伊战争现代编造", "claimId": "troy-fake", "level": 3 }
+        ]
+      },
+      {
+        "id": "new-chronology",
+        "name": "新编年史",
+        "level": 2,
+        "children": [
+          { "id": "new-chronology-leaf", "name": "福缅科新年代学", "claimId": "new-chronology", "level": 3 }
+        ]
+      },
+      {
+        "id": "western-figures-fake",
+        "name": "西方人物与作品伪造",
+        "level": 2,
+        "children": [
+          { "id": "shakespeare-not-exist", "name": "莎士比亚虚构", "claimId": "shakespeare-not-exist", "level": 3 },
+          { "id": "marx-fabricated", "name": "马克思虚构", "claimId": "marx-fabricated", "level": 3 }
+        ]
+      },
+      {
+        "id": "western-from-china",
+        "name": "西方文化源自中国",
+        "level": 2,
+        "children": [
+          { "id": "renaissance-china", "name": "文艺复兴复制中国", "claimId": "renaissance-china", "level": 3 },
+          { "id": "enlightenment-china", "name": "启蒙运动源自中国", "claimId": "enlightenment-china", "level": 3 },
+          { "id": "philosophy-yijing", "name": "西方哲学来自易经", "claimId": "philosophy-yijing", "level": 3 },
+          { "id": "music-china", "name": "西方音乐源自中国", "claimId": "music-china", "level": 3 },
+          { "id": "medicine-china", "name": "西方医学源自中医", "claimId": "medicine-china", "level": 3 },
+          { "id": "industrial-china", "name": "工业革命源于中国", "claimId": "industrial-china", "level": 3 },
+          { "id": "yongle-dadian-science", "name": "工业革命科学源自永乐大典", "claimId": "yongle-dadian-science", "level": 3 },
+          { "id": "english-from-china", "name": "英语起源于中国", "claimId": "english-from-china", "level": 3 },
+          { "id": "roman-numerals-china", "name": "罗马数字抄袭中国", "claimId": "roman-numerals-china", "level": 3 },
+          { "id": "darwin-copy", "name": "达尔文抄袭本草纲目", "claimId": "darwin-copy", "level": 3 },
+          { "id": "black-death-china", "name": "黑死病被嫁祸中国", "claimId": "black-death-china", "level": 3 },
+          { "id": "aristotle-yongle", "name": "亚里士多德是永乐大典音译", "claimId": "aristotle-yongle", "level": 3 }
+        ]
+      },
+      {
+        "id": "other-western-fake",
+        "name": "其他西方遗址与民族虚构",
+        "level": 2,
+        "children": [
+          { "id": "vikings-fake", "name": "维京人虚构", "claimId": "vikings-fake", "level": 3 },
+          { "id": "crusades-fake", "name": "十字军东征编造", "claimId": "crusades-fake", "level": 3 },
+          { "id": "library-alexandria-fake", "name": "亚历山大图书馆虚构", "claimId": "library-alexandria-fake", "level": 3 },
+          { "id": "pompeii-too-preserved", "name": "庞贝古城保存过好", "claimId": "pompeii-too-preserved", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chinese-ancient-controversy",
+    "name": "中国古史争议",
+    "level": 1,
+    "children": [
+      {
+        "id": "xia-not-exist",
+        "name": "夏朝不存在",
+        "level": 2,
+        "children": [
+          { "id": "xia-dynasty-skeptic", "name": "夏朝不存在论", "claimId": "xia-dynasty-skeptic", "level": 3 }
+        ]
+      },
+      {
+        "id": "human-origin-china",
+        "name": "人类起源于中国",
+        "level": 2,
+        "children": [
+          { "id": "human-origin-china-leaf", "name": "人类起源于湖南", "claimId": "human-origin-china", "level": 3 }
+        ]
+      },
+      {
+        "id": "zhenghe-america",
+        "name": "郑和发现美洲",
+        "level": 2,
+        "children": [
+          { "id": "zhenghe-america-leaf", "name": "郑和船队最早发现美洲", "claimId": "zhenghe-america", "level": 3 }
+        ]
+      },
+      {
+        "id": "ming-world-rumors",
+        "name": "明朝统治世界谣言",
+        "level": 2,
+        "children": [
+          { "id": "ming-europe", "name": "明朝统治欧洲", "claimId": "ming-europe", "level": 3 },
+          { "id": "ming-world", "name": "明朝疆域征服世界", "claimId": "ming-world", "level": 3 }
+        ]
+      },
+      {
+        "id": "other-china-ancient-rumors",
+        "name": "其他中国古史谣言",
+        "level": 2,
+        "children": [
+          { "id": "great-wall-fake", "name": "长城历史不长于 1697 年", "claimId": "great-wall-fake", "level": 3 },
+          { "id": "tumubao-germany", "name": "土木堡之变发生在德国", "claimId": "tumubao-germany", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nationalist-history",
+    "name": "民族主义历史",
+    "level": 1,
+    "children": [
+      {
+        "id": "black-egypt",
+        "name": "黑人埃及论",
+        "level": 2,
+        "children": [
+          { "id": "black-egypt-leaf", "name": "古埃及是纯黑人文明", "claimId": "black-egypt", "level": 3 }
+        ]
+      },
+      {
+        "id": "nazi-aryan",
+        "name": "纳粹雅利安超文明论",
+        "level": 2,
+        "children": [
+          { "id": "nazi-aryan-superciv-leaf", "name": "雅利安超级文明", "claimId": "nazi-aryan-superciv", "level": 3 }
+        ]
+      },
+      {
+        "id": "korea-ruled-china",
+        "name": "韩国古代统治中国北方",
+        "level": 2,
+        "children": [
+          { "id": "korea-ruled-china-leaf", "name": "高句丽覆盖中国东北", "claimId": "korea-ruled-china", "level": 3 }
+        ]
+      },
+      {
+        "id": "japanese-israelites",
+        "name": "日本人是以色列十支派后裔",
+        "level": 2,
+        "children": [
+          { "id": "japanese-israelites-leaf", "name": "日本皇室源自以色列", "claimId": "japanese-israelites", "level": 3 }
+        ]
+      },
+      {
+        "id": "civilization-from-china",
+        "name": "美洲文明来自中国",
+        "level": 2,
+        "children": [
+          { "id": "maya-china", "name": "玛雅文明来自中国", "claimId": "maya-china", "level": 3 },
+          { "id": "inca-china", "name": "印加文明来自中国", "claimId": "inca-china", "level": 3 }
+        ]
+      },
+      {
+        "id": "other-nationalist",
+        "name": "其他民族主义叙事",
+        "level": 2,
+        "children": [
+          { "id": "mongol-russia", "name": "蒙古帝国即俄罗斯帝国", "claimId": "mongol-russia", "level": 3 },
+          { "id": "anglo-saxons-fake", "name": "盎格鲁-撒克逊人虚构", "claimId": "anglo-saxons-fake", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "religious-conspiracy",
+    "name": "宗教阴谋论",
+    "level": 1,
+    "children": [
+      {
+        "id": "zion-protocols",
+        "name": "犹太人控制世界",
+        "level": 2,
+        "children": [
+          { "id": "zion-protocols-leaf", "name": "锡安长老议定书", "claimId": "zion-protocols", "level": 3 }
+        ]
+      },
+      {
+        "id": "jesus-myth",
+        "name": "耶稣虚构论",
+        "level": 2,
+        "children": [
+          { "id": "jesus-12th-century", "name": "耶稣是 12 世纪人物/虚构", "claimId": "jesus-12th-century", "level": 3 }
+        ]
+      },
+      {
+        "id": "pyramid-biblical",
+        "name": "金字塔即圣经遗址",
+        "level": 2,
+        "children": [
+          { "id": "pyramid-noah-ark", "name": "金字塔是诺亚方舟", "claimId": "pyramid-noah-ark", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "war-denialism",
+    "name": "战争否认主义",
+    "level": 1,
+    "children": [
+      {
+        "id": "nanjing-massacre-denial",
+        "name": "南京大屠杀否认",
+        "level": 2,
+        "children": [
+          { "id": "nanjing-massacre-denial-leaf", "name": "南京大屠杀规模夸大/不存在", "claimId": "nanjing-massacre-denial", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ancient-superciv",
+    "name": "超古文明",
+    "level": 1,
+    "children": [
+      {
+        "id": "atlantis",
+        "name": "亚特兰蒂斯",
+        "level": 2,
+        "children": [
+          { "id": "atlantis-civilization-leaf", "name": "亚特兰蒂斯全球文明源头", "claimId": "atlantis-civilization", "level": 3 }
+        ]
+      },
+      {
+        "id": "younger-dryas",
+        "name": "大洪水史前高科技文明",
+        "level": 2,
+        "children": [
+          { "id": "younger-dryas-civilization-leaf", "name": "新仙女木事件毁灭史前文明", "claimId": "younger-dryas-civilization", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alien-history",
+    "name": "外星人历史",
+    "level": 1,
+    "children": [
+      {
+        "id": "aliens-pyramid",
+        "name": "外星人建金字塔",
+        "level": 2,
+        "children": [
+          { "id": "aliens-pyramid-leaf", "name": "外星人建造金字塔", "claimId": "aliens-pyramid", "level": 3 }
+        ]
+      },
+      {
+        "id": "moon-hoax",
+        "name": "登月造假",
+        "level": 2,
+        "children": [
+          { "id": "moon-landing-hoax", "name": "阿波罗登月造假", "claimId": "moon-landing-hoax", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "extreme-skepticism",
+    "name": "极端怀疑主义",
+    "level": 1,
+    "children": [
+      {
+        "id": "flat-earth",
+        "name": "平地球",
+        "level": 2,
+        "children": [
+          { "id": "flat-earth-leaf", "name": "地球是平的", "claimId": "flat-earth", "level": 3 }
+        ]
+      },
+      {
+        "id": "c14-denial",
+        "name": "碳十四测年骗局",
+        "level": 2,
+        "children": [
+          { "id": "c14-tool", "name": "碳 14 测年是西方骗局", "claimId": "c14-tool", "level": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "internet-history-rumors",
+    "name": "网络历史谣言",
+    "level": 1,
+    "children": [
+      {
+        "id": "china-origin-rumors",
+        "name": "中国起源论谣言",
+        "level": 2,
+        "children": [
+          { "id": "renaissance-china-net", "name": "文艺复兴复制中国", "claimId": "renaissance-china", "level": 3 },
+          { "id": "enlightenment-china-net", "name": "启蒙运动源自中国", "claimId": "enlightenment-china", "level": 3 },
+          { "id": "philosophy-yijing-net", "name": "西方哲学来自易经", "claimId": "philosophy-yijing", "level": 3 },
+          { "id": "music-china-net", "name": "西方音乐源自中国", "claimId": "music-china", "level": 3 },
+          { "id": "medicine-china-net", "name": "西方医学源自中医", "claimId": "medicine-china", "level": 3 },
+          { "id": "industrial-china-net", "name": "工业革命源于中国", "claimId": "industrial-china", "level": 3 },
+          { "id": "yongle-dadian-science-net", "name": "工业革命科学源自永乐大典", "claimId": "yongle-dadian-science", "level": 3 },
+          { "id": "english-from-china-net", "name": "英语起源于中国", "claimId": "english-from-china", "level": 3 },
+          { "id": "roman-numerals-china-net", "name": "罗马数字抄袭中国", "claimId": "roman-numerals-china", "level": 3 },
+          { "id": "darwin-copy-net", "name": "达尔文抄袭本草纲目", "claimId": "darwin-copy", "level": 3 },
+          { "id": "black-death-china-net", "name": "黑死病被嫁祸中国", "claimId": "black-death-china", "level": 3 },
+          { "id": "aristotle-yongle-net", "name": "亚里士多德是永乐大典音译", "claimId": "aristotle-yongle", "level": 3 }
+        ]
+      }
+    ]
+  }
+];
+
+    let scale = 1;
+    let translateX = 80;
+    let translateY = 40;
+    let isDragging = false;
+    let startX, startY;
+    let collapsed = new Set();
+
+    function assignDepth(node, depth = 0) {
+      node.depth = depth;
+      if (node.children) {
+        node.children.forEach(c => assignDepth(c, depth + 1));
+      }
+    }
+
+    function countVisibleLeaves(node) {
+      if (collapsed.has(node.id)) return 1;
+      if (!node.children || node.children.length === 0) return 1;
+      return node.children.reduce((sum, c) => sum + countVisibleLeaves(c), 0);
+    }
+
+    function layout(node, x, yStart) {
+      node.x = x;
+      if (collapsed.has(node.id) || !node.children || node.children.length === 0) {
+        node.y = yStart;
+        return yStart + NODE_HEIGHT + NODE_MARGIN;
+      }
+      let currentY = yStart;
+      node.children.forEach(child => {
+        currentY = layout(child, x + LEVEL_WIDTH, currentY);
+      });
+      const first = node.children[0];
+      const last = node.children[node.children.length - 1];
+      node.y = (first.y + last.y) / 2;
+      return currentY;
+    }
+
+    function flattenVisible(node, list = []) {
+      list.push(node);
+      if (!collapsed.has(node.id) && node.children) {
+        node.children.forEach(c => flattenVisible(c, list));
+      }
+      return list;
+    }
+
+    function getTextWidth(text) {
+      if (!text) return 0;
+      let width = 0;
+      for (const ch of text) {
+        width += (ch.charCodeAt(0) > 127) ? 15 : 8;
+      }
+      return width;
+    }
+
+    function render() {
+      assignDepth(mindData[0], 0);
+      mindData.forEach(root => assignDepth(root, 0));
+      let y = 0;
+      mindData.forEach(root => {
+        y = layout(root, 0, y);
+        y += 30; // spacing between root trees
+      });
+
+      const nodes = [];
+      mindData.forEach(root => flattenVisible(root, nodes));
+
+      const linksLayer = document.getElementById('linksLayer');
+      const nodesLayer = document.getElementById('nodesLayer');
+      linksLayer.innerHTML = '';
+      nodesLayer.innerHTML = '';
+
+      // Compute SVG bounds
+      let maxX = 0, maxY = 0;
+      nodes.forEach(n => {
+        const w = getTextWidth(n.name) + 40;
+        maxX = Math.max(maxX, n.x + w + 40);
+        maxY = Math.max(maxY, n.y + NODE_HEIGHT + 20);
+      });
+      const svg = document.getElementById('svgRoot');
+      svg.setAttribute('width', Math.max(maxX * scale + 200, window.innerWidth));
+      svg.setAttribute('height', Math.max(maxY * scale + 200, window.innerHeight));
+
+      // Draw links
+      nodes.forEach(parent => {
+        if (!collapsed.has(parent.id) && parent.children) {
+          parent.children.forEach(child => {
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            const sx = parent.x + getTextWidth(parent.name) + 40;
+            const sy = parent.y + NODE_HEIGHT / 2;
+            const ex = child.x;
+            const ey = child.y + NODE_HEIGHT / 2;
+            const d = `M ${sx} ${sy} C ${(sx + ex) / 2} ${sy}, ${(sx + ex) / 2} ${ey}, ${ex} ${ey}`;
+            path.setAttribute('d', d);
+            path.setAttribute('class', 'link');
+            path.dataset.from = parent.id;
+            path.dataset.to = child.id;
+            linksLayer.appendChild(path);
+          });
+        }
+      });
+
+      // Draw nodes
+      nodes.forEach(node => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'node' + (collapsed.has(node.id) ? ' collapsed' : ''));
+        g.setAttribute('transform', `translate(${node.x}, ${node.y})`);
+        g.dataset.id = node.id;
+        g.dataset.claim = node.claimId || '';
+
+        const textW = getTextWidth(node.name);
+        const rectW = textW + 28;
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('class', 'node-rect');
+        rect.setAttribute('width', rectW);
+        rect.setAttribute('height', NODE_HEIGHT);
+        rect.setAttribute('fill', COLORS[node.level].fill);
+        rect.setAttribute('stroke', COLORS[node.level].stroke);
+        rect.setAttribute('x', 0);
+        rect.setAttribute('y', 0);
+        g.appendChild(rect);
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('class', 'node-text');
+        text.setAttribute('x', 14);
+        text.setAttribute('y', NODE_HEIGHT / 2 + 1);
+        text.textContent = node.name;
+        g.appendChild(text);
+
+        if (node.children && node.children.length > 0) {
+          const childCount = node.children.length;
+          const countText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          countText.setAttribute('class', 'node-count');
+          countText.setAttribute('x', rectW + 6);
+          countText.setAttribute('y', NODE_HEIGHT / 2 + 1);
+          countText.textContent = collapsed.has(node.id) ? `(+${childCount})` : '';
+          g.appendChild(countText);
+        }
+
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleNodeClick(node);
+        });
+        g.addEventListener('mouseenter', (e) => showTooltip(e, node));
+        g.addEventListener('mouseleave', hideTooltip);
+
+        nodesLayer.appendChild(g);
+      });
+
+      updateTransform();
+    }
+
+    function handleNodeClick(node) {
+      if (node.claimId) {
+        window.location.href = `历史辩辩辩.html#/comparison?id=${encodeURIComponent(node.claimId)}`;
+        return;
+      }
+      if (node.children && node.children.length > 0) {
+        if (collapsed.has(node.id)) {
+          collapsed.delete(node.id);
+        } else {
+          collapsed.add(node.id);
+        }
+        render();
+      }
+    }
+
+    function updateTransform() {
+      const svg = document.getElementById('svgRoot');
+      svg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    }
+
+    function showTooltip(e, node) {
+      const tt = document.getElementById('tooltip');
+      let html = `<strong>${node.name}</strong>`;
+      if (node.claimId) html += `<br/>点击跳转卡片：${node.claimId}`;
+      else if (node.children) html += `<br/>${collapsed.has(node.id) ? '点击展开' : '点击折叠'}（含 ${countAllLeaves(node)} 条说法）`;
+      tt.innerHTML = html;
+      tt.style.left = (e.clientX + 12) + 'px';
+      tt.style.top = (e.clientY + 12) + 'px';
+      tt.style.opacity = 1;
+    }
+
+    function hideTooltip() {
+      document.getElementById('tooltip').style.opacity = 0;
+    }
+
+    function countAllLeaves(node) {
+      if (!node.children || node.children.length === 0) return 1;
+      return node.children.reduce((s, c) => s + countAllLeaves(c), 0);
+    }
+
+    function expandAll(node) {
+      collapsed.delete(node.id);
+      if (node.children) node.children.forEach(expandAll);
+    }
+
+    function collapseAll(node) {
+      if (node.children && node.children.length > 0) {
+        collapsed.add(node.id);
+        node.children.forEach(collapseAll);
+      }
+    }
+
+    function highlightNodes(term) {
+      const lower = term.toLowerCase();
+      document.querySelectorAll('.node').forEach(g => {
+        const name = g.querySelector('.node-text').textContent;
+        const match = name.toLowerCase().includes(lower);
+        g.style.opacity = (!term || match) ? 1 : 0.25;
+      });
+      document.querySelectorAll('.link').forEach(l => {
+        l.classList.toggle('highlight', false);
+      });
+      if (!term) return;
+      // Highlight paths to matched nodes could be added here
+    }
+
+    // Drag / pan
+    const canvas = document.getElementById('canvas');
+    canvas.addEventListener('mousedown', (e) => {
+      if (e.target.tagName === 'svg' || e.target.id === 'canvas') {
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+      }
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      updateTransform();
+    });
+    window.addEventListener('mouseup', () => isDragging = false);
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? 0.9 : 1.1;
+      scale = Math.max(0.3, Math.min(3, scale * delta));
+      updateTransform();
+    }, { passive: false });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      scale = 1;
+      translateX = 80;
+      translateY = 40;
+      updateTransform();
+    });
+
+    document.getElementById('btnExpand').addEventListener('click', () => {
+      mindData.forEach(expandAll);
+      render();
+    });
+
+    document.getElementById('btnCollapse').addEventListener('click', () => {
+      mindData.forEach(collapseAll);
+      render();
+    });
+
+    document.getElementById('searchBox').addEventListener('input', (e) => {
+      highlightNodes(e.target.value.trim());
+    });
+
+    // Initial render
+    render();
+
+    // Center the view vertically on first load
+    window.addEventListener('load', () => {
+      const svg = document.getElementById('svgRoot');
+      const h = parseFloat(svg.getAttribute('height')) || 800;
+      translateY = Math.max(40, (window.innerHeight - 58 - h * scale) / 2);
+      updateTransform();
+    });
+  </script>
+</body>
+</html>
